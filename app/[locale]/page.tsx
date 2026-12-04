@@ -3,7 +3,9 @@ import { ServicesSection } from "@/components/ServicesSection";
 import { WorkSection } from "@/components/WorkSection";
 import { PhilosophySection } from "@/components/PhilosophySection";
 import { ContactSection } from "@/components/ContactSection";
-import { isValidLocale } from "@/lib/content";
+import { getContent } from "@/lib/content";
+import { isValidLocale } from "@/lib/locales";
+import { getProjects, toProjectCardData } from "@/lib/projects";
 import { notFound } from "next/navigation";
 
 export default async function Home({
@@ -13,12 +15,13 @@ export default async function Home({
 }) {
   const { locale } = await params;
   if (!isValidLocale(locale)) notFound();
+  const content = getContent(locale);
 
   return (
     <>
-      <HeroSection />
+      <HeroSection hero={content.hero} />
       <ServicesSection locale={locale} />
-      <WorkSection />
+      <WorkSection work={content.work} projects={getProjects(locale).map(toProjectCardData)} />
       <PhilosophySection locale={locale} />
       <ContactSection locale={locale} />
     </>

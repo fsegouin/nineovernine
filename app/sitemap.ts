@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { supportedLocales } from "@/lib/content";
+import { supportedLocales } from "@/lib/locales";
 import { projects } from "@/lib/projects";
 import { siteUrl } from "@/lib/site";
 

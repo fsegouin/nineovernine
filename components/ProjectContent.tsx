@@ -4,10 +4,10 @@ import { useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion } from "motion/react";
-import type { Project, GalleryItem } from "@/lib/projects";
+import type { Project, ProjectCardData, GalleryItem } from "@/lib/projects";
 import { useProjectTransition } from "@/components/ProjectTransition";
 import { useLocale } from "./LocaleProvider";
-import { getContent } from "@/lib/content";
+import type { Content } from "@/lib/content";
 import { EASE } from "@/lib/motion";
 import { LoopingVideo } from "./LoopingVideo";
 import { trackEvent } from "@/lib/analytics";
@@ -18,12 +18,14 @@ const EXIT_DURATION_S = 0.3;
 export function ProjectContent({
   project,
   nextProject,
+  labels,
 }: {
   project: Project;
-  nextProject: Project;
+  nextProject: ProjectCardData;
+  labels: Content["projectDetail"];
 }) {
   const locale = useLocale();
-  const { backLabel, yearLabel, roleLabel, agencyLabel, clientLabel, overviewLabel, nextLabel, visitLabel, newTabLabel, galleryAlt } = getContent(locale).projectDetail;
+  const { backLabel, yearLabel, roleLabel, agencyLabel, clientLabel, overviewLabel, nextLabel, visitLabel, newTabLabel, galleryAlt } = labels;
   const nextRef = useRef<HTMLDivElement>(null);
   const nextVideo = nextProject.cardVideo ?? nextProject.heroVideo;
   const [exiting, setExiting] = useState(false);

@@ -15,7 +15,8 @@ import { PartyModeProvider } from "@/components/PartyMode";
 import { LocaleProvider } from "@/components/LocaleProvider";
 import { EntranceProvider } from "@/components/EntranceProvider";
 import { organizationJsonLd, serializeJsonLd, webSiteJsonLd } from "@/lib/jsonld";
-import { getContent, supportedLocales, isValidLocale } from "@/lib/content";
+import { getContent } from "@/lib/content";
+import { supportedLocales, isValidLocale, openGraphLocales } from "@/lib/locales";
 import { siteUrl } from "@/lib/site";
 import { fontVariables } from "@/lib/fonts";
 import { ENTRANCE_SCRIPT, THEME_SCRIPT } from "@/lib/document";
@@ -40,7 +41,7 @@ export async function generateMetadata({
   const { locale } = await params;
   if (!isValidLocale(locale)) return {};
   const content = getContent(locale);
-  const ogLocale = locale === "fr" ? "fr_FR" : "en_US";
+  const ogLocale = openGraphLocales[locale];
 
   return {
     metadataBase: new URL(siteUrl),
@@ -76,7 +77,7 @@ export default async function LocaleLayout({
 }) {
   const { locale } = await params;
   if (!isValidLocale(locale)) notFound();
-  const { skipLink } = getContent(locale).nav;
+  const content = getContent(locale);
 
   return (
     <html lang={locale} suppressHydrationWarning>
@@ -99,21 +100,26 @@ export default async function LocaleLayout({
           href="#main"
           className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[300] focus:rounded-full focus:bg-foreground focus:px-4 focus:py-2 focus:font-sans focus:text-sm focus:text-background"
         >
-          {skipLink}
+          {content.nav.skipLink}
         </a>
         <GrainOverlay />
         <MotionPreferences>
           <ThemeProvider>
             <LocaleProvider locale={locale}>
-              <PartyModeProvider>
+              <PartyModeProvider toast={content.easterEgg.partyToast}>
                 <EntranceProvider>
                   <SmoothScroll>
                     <ProjectTransitionProvider>
-                      <Navigation />
+                      <Navigation nav={content.nav} />
                       <main id="main" tabIndex={-1} className="outline-none">
                         {children}
                       </main>
-                      <Footer buildYear={new Date().getFullYear()} />
+                      <Footer
+                        buildYear={new Date().getFullYear()}
+                        footer={content.footer}
+                        email={content.contact.email}
+                        location={content.contact.location}
+                      />
                     </ProjectTransitionProvider>
                   </SmoothScroll>
                   <Cursor />

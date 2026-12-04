@@ -8,7 +8,7 @@ import { Magnetic } from "./Magnetic";
 import { useLenis } from "./SmoothScroll";
 import { useLocale } from "./LocaleProvider";
 import { useEntrance } from "./EntranceProvider";
-import { getContent } from "@/lib/content";
+import type { Content } from "@/lib/content";
 import { LanguageSwitcher } from "./LanguageSwitcher";
 import { EASE } from "@/lib/motion";
 
@@ -19,10 +19,9 @@ const ANCHOR_SCROLL_OFFSET = -64;
 const NAV_ITEMS_ENTRANCE_DELAY_S = 2.2;
 const NAV_ITEM_STAGGER_S = 0.15;
 
-export function Navigation() {
+export function Navigation({ nav }: { nav: Content["nav"] }) {
   const locale = useLocale();
-  const content = getContent(locale);
-  const { links, menuLabel, logoLabel, mainLabel } = content.nav;
+  const { links, menuLabel, logoLabel, mainLabel, languageLabel } = nav;
   const { isFirstVisit, ready } = useEntrance();
   const [menuOpen, setMenuOpen] = useState(false);
   const [logoMorphed, setLogoMorphed] = useState(false);
@@ -189,7 +188,7 @@ export function Navigation() {
                 : { duration: 0 }
               }
             >
-              <LanguageSwitcher />
+              <LanguageSwitcher label={languageLabel} />
             </motion.div>
           </Magnetic>
         </div>
@@ -230,7 +229,7 @@ export function Navigation() {
                 {link.label}
               </Link>
             ))}
-            <LanguageSwitcher />
+            <LanguageSwitcher label={languageLabel} />
           </div>
         </div>
       )}

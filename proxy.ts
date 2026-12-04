@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
-import { supportedLocales, defaultLocale, isValidLocale } from "./lib/content";
-import type { Locale } from "./lib/content";
+import { supportedLocales, defaultLocale, isValidLocale } from "./lib/locales";
+import type { Locale } from "./lib/locales";
 
 const STATIC_FILE_RE = /\.\w+$/;
 

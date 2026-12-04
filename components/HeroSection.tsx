@@ -3,9 +3,8 @@
 import { motion } from "motion/react";
 import { TextReveal, estimateStreamDuration } from "./TextReveal";
 import { DitherField, pulseDitherAt } from "./DitherField";
-import { useLocale } from "./LocaleProvider";
 import { useEntrance } from "./EntranceProvider";
-import { getContent } from "@/lib/content";
+import type { Content } from "@/lib/content";
 import { EASE } from "@/lib/motion";
 import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
 
@@ -14,9 +13,8 @@ const FIRST_VISIT_DELAY = 3.0;
 // Brief pause between headline lines, like hitting Enter
 const LINE_PAUSE = 0.25;
 
-export function HeroSection() {
-  const locale = useLocale();
-  const { headline, description, scrollLabel } = getContent(locale).hero;
+export function HeroSection({ hero }: { hero: Content["hero"] }) {
+  const { headline, description, scrollLabel } = hero;
   const { isFirstVisit, ready } = useEntrance();
   const reduceMotion = usePrefersReducedMotion();
 

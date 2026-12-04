@@ -5,10 +5,9 @@ import Image from "next/image";
 import Link from "next/link";
 import { FadeIn } from "./FadeIn";
 import { useProjectTransition } from "./ProjectTransition";
-import { getProjects } from "@/lib/projects";
-import type { Project } from "@/lib/projects";
+import type { ProjectCardData } from "@/lib/projects";
 import { useLocale } from "./LocaleProvider";
-import { getContent } from "@/lib/content";
+import type { Content } from "@/lib/content";
 import { LoopingVideo } from "./LoopingVideo";
 import { trackEvent } from "@/lib/analytics";
 
@@ -28,10 +27,8 @@ const CARD_LAYOUT = [
   { span: "md:col-span-12", sizes: SIZES_FULL, delay: 0.1 },
 ];
 
-export function WorkSection() {
-  const locale = useLocale();
-  const { overline, heading, subtitle } = getContent(locale).work;
-  const projects = getProjects(locale);
+export function WorkSection({ work, projects }: { work: Content["work"]; projects: ProjectCardData[] }) {
+  const { overline, heading, subtitle } = work;
   return (
     <section id="work" tabIndex={-1} className="px-6 py-24 outline-none lg:px-12 lg:py-32">
       <div className="mx-auto max-w-7xl">
@@ -64,7 +61,7 @@ export function WorkSection() {
   );
 }
 
-function ProjectCard({ project, sizes }: { project: Project; sizes: string }) {
+function ProjectCard({ project, sizes }: { project: ProjectCardData; sizes: string }) {
   const locale = useLocale();
   const imageRef = useRef<HTMLDivElement>(null);
   const { navigateToProject, activeSlug } = useProjectTransition();

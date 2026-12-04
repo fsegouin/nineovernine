@@ -7,8 +7,16 @@ import {
   MAX_NAME_LENGTH,
   MIN_MESSAGE_LENGTH,
   MIN_NAME_LENGTH,
-  SERVICE_OPTIONS,
 } from "@/lib/contact";
+import { getContent } from "@/lib/content";
+import { supportedLocales } from "@/lib/locales";
+
+/** Every value the form's service chips can send, across all locales. */
+const SERVICE_OPTIONS: ReadonlySet<string> = new Set(
+  supportedLocales.flatMap((locale) =>
+    getContent(locale).contact.form.steps.flatMap((step) => step.options ?? []),
+  ),
+);
 
 const FROM_EMAIL = "Nine Over Nine <hello@contact.nineovernine.com>";
 const TO_EMAIL = "hello@nineovernine.com";

@@ -3,8 +3,7 @@
 import { useState, useRef } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { Magnetic } from "./Magnetic";
-import { useLocale } from "./LocaleProvider";
-import { getContent } from "@/lib/content";
+import type { Content } from "@/lib/content";
 import {
   EMAIL_RE,
   MAX_EMAIL_LENGTH,
@@ -41,9 +40,8 @@ function isStepValid(field: Field, data: ContactFormData): boolean {
   }
 }
 
-export function ContactForm() {
-  const locale = useLocale();
-  const { steps, nextLabel, submitLabel, successHeading, successMessage, errorMessage, backLabel, stepProgress, errors } = getContent(locale).contact.form;
+export function ContactForm({ form }: { form: Content["contact"]["form"] }) {
+  const { steps, nextLabel, submitLabel, successHeading, successMessage, errorMessage, backLabel, stepProgress, errors } = form;
   const totalSteps = steps.length;
   const [step, setStep] = useState(0);
   const [data, setData] = useState<ContactFormData>({ name: "", email: "", services: [], message: "" });

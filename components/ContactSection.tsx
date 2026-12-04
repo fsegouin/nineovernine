@@ -3,7 +3,7 @@ import { Magnetic } from "./Magnetic";
 import { ContactForm } from "./ContactForm";
 import { EmailLink } from "./EmailLink";
 import { getContent } from "@/lib/content";
-import type { Locale } from "@/lib/content";
+import type { Locale } from "@/lib/locales";
 
 export function ContactSection({ locale }: { locale: Locale }) {
   const { overline, heading, email, location, form } = getContent(locale).contact;
@@ -25,7 +25,7 @@ export function ContactSection({ locale }: { locale: Locale }) {
         </FadeIn>
 
         <FadeIn delay={0.2}>
-          <ContactForm />
+          <ContactForm form={form} />
         </FadeIn>
 
         <FadeIn delay={0.4}>

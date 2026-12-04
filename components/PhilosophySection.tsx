@@ -1,6 +1,6 @@
 import { FadeIn } from "./FadeIn";
 import { getContent } from "@/lib/content";
-import type { Locale } from "@/lib/content";
+import type { Locale } from "@/lib/locales";
 
 export function PhilosophySection({ locale }: { locale: Locale }) {
   const { quote, label, paragraphs } = getContent(locale).philosophy;

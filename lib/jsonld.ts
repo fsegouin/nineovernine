@@ -1,6 +1,7 @@
 import type { Project } from "./projects";
-import { getContent, defaultLocale } from "./content";
-import type { Locale } from "./content";
+import { getContent } from "./content";
+import { defaultLocale } from "./locales";
+import type { Locale } from "./locales";
 import { siteUrl } from "./site";
 
 export function organizationJsonLd(locale: Locale = defaultLocale) {

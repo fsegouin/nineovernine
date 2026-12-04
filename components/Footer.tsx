@@ -6,19 +6,27 @@ import { useTheme } from "./ThemeProvider";
 import { Magnetic } from "./Magnetic";
 import { EmailLink } from "./EmailLink";
 import { useLocale } from "./LocaleProvider";
-import { getContent } from "@/lib/content";
+import type { Content } from "@/lib/content";
 
 const subscribe = () => () => {};
 const getCurrentYear = () => new Date().getFullYear();
 
 // The page is prerendered, so the HTML carries the build's year. Hydrate with that
 // value, then React re-renders with the visitor's year if it differs.
-export function Footer({ buildYear }: { buildYear: number }) {
+export function Footer({
+  buildYear,
+  footer,
+  email,
+  location,
+}: {
+  buildYear: number;
+  footer: Content["footer"];
+  email: string;
+  location: string;
+}) {
   const year = useSyncExternalStore(subscribe, getCurrentYear, () => buildYear);
   const locale = useLocale();
-  const content = getContent(locale);
-  const { tagline, navLabel, navLinks, contactLabel, copyright, themeToggle } = content.footer;
-  const { email, location } = content.contact;
+  const { tagline, navLabel, navLinks, contactLabel, copyright, themeToggle } = footer;
   const localePath = `/${locale}`;
   const { resolvedTheme, toggleTheme } = useTheme();
 

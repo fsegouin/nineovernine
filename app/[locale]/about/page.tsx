@@ -3,7 +3,8 @@ import Image from "next/image";
 import { notFound } from "next/navigation";
 import { FadeIn } from "@/components/FadeIn";
 import { TextReveal } from "@/components/TextReveal";
-import { getContent, isValidLocale, supportedLocales } from "@/lib/content";
+import { getContent } from "@/lib/content";
+import { isValidLocale, openGraphLocales, supportedLocales } from "@/lib/locales";
 import founderPhoto from "@/public/about/founder.webp";
 
 export async function generateMetadata({
@@ -22,7 +23,7 @@ export async function generateMetadata({
     // restate the layout's fields and point hreflang at this page.
     openGraph: {
       type: "website",
-      locale: locale === "fr" ? "fr_FR" : "en_US",
+      locale: openGraphLocales[locale],
       siteName: content.meta.title,
       title: content.about.heading,
       description,

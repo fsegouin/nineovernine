@@ -1,8 +1,9 @@
 import { notFound } from "next/navigation";
-import { getProject, getNextProject, projects } from "@/lib/projects";
+import { getProject, getNextProject, projects, toProjectCardData } from "@/lib/projects";
 import { projectJsonLd, serializeJsonLd } from "@/lib/jsonld";
 import { ProjectContent } from "@/components/ProjectContent";
-import { defaultLocale, getContent, isValidLocale, supportedLocales } from "@/lib/content";
+import { getContent } from "@/lib/content";
+import { defaultLocale, isValidLocale, openGraphLocales, supportedLocales } from "@/lib/locales";
 
 export function generateStaticParams() {
   return projects.map((p) => ({ slug: p.slug }));
@@ -27,7 +28,7 @@ export async function generateMetadata({
     // restate the layout's fields and point hreflang at this page.
     openGraph: {
       type: "article",
-      locale: typedLocale === "fr" ? "fr_FR" : "en_US",
+      locale: openGraphLocales[typedLocale],
       siteName: getContent(typedLocale).meta.title,
       title: project.title,
       description: project.description,
@@ -61,7 +62,11 @@ export default async function ProjectPage({
           __html: serializeJsonLd(projectJsonLd(project, locale)),
         }}
       />
-      <ProjectContent project={project} nextProject={nextProject} />
+      <ProjectContent
+        project={project}
+        nextProject={toProjectCardData(nextProject)}
+        labels={getContent(locale).projectDetail}
+      />
     </>
   );
 }

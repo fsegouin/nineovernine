@@ -1,5 +1,6 @@
-import { getContent, defaultLocale } from "./content";
-import type { Locale } from "./content";
+import { getContent } from "./content";
+import { defaultLocale } from "./locales";
+import type { Locale } from "./locales";
 
 export interface GalleryItem {
   type: "image" | "video";
@@ -30,6 +31,18 @@ export interface Project {
   client?: string;
   credit?: string;
   clientUrl?: string;
+}
+
+/** What a project card renders. Server pages pass this to client components, so the
+ * rest of a project (gallery, blur data) stays out of that page's payload. */
+export type ProjectCardData = Pick<
+  Project,
+  "slug" | "title" | "category" | "aspectClass" | "bgClass" | "heroImage" | "heroBlur" | "heroVideo" | "cardVideo"
+>;
+
+export function toProjectCardData(project: Project): ProjectCardData {
+  const { slug, title, category, aspectClass, bgClass, heroImage, heroBlur, heroVideo, cardVideo } = project;
+  return { slug, title, category, aspectClass, bgClass, heroImage, heroBlur, heroVideo, cardVideo };
 }
 
 export function getProjects(locale: Locale = defaultLocale): Project[] {

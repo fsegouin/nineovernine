@@ -2,8 +2,8 @@
 
 import { usePathname, useRouter } from "next/navigation";
 import { useLocale } from "./LocaleProvider";
-import { getContent, supportedLocales } from "@/lib/content";
-import type { Locale } from "@/lib/content";
+import { supportedLocales } from "@/lib/locales";
+import type { Locale } from "@/lib/locales";
 import { trackEvent } from "@/lib/analytics";
 
 // One year: the proxy reads this cookie to remember the choice on later visits
@@ -18,7 +18,7 @@ const localeLabels: Record<Locale, string> = {
   fr: "FR",
 };
 
-export function LanguageSwitcher() {
+export function LanguageSwitcher({ label }: { label: string }) {
   const locale = useLocale();
   const pathname = usePathname();
   const router = useRouter();
@@ -34,7 +34,7 @@ export function LanguageSwitcher() {
   };
 
   return (
-    <div role="group" aria-label={getContent(locale).nav.languageLabel} className="flex items-center gap-1 font-sans text-xs tracking-wide">
+    <div role="group" aria-label={label} className="flex items-center gap-1 font-sans text-xs tracking-wide">
       {supportedLocales.map((l, i) => (
         <span key={l} className="flex items-center gap-1">
           {i > 0 && <span className="text-muted" aria-hidden="true">/</span>}

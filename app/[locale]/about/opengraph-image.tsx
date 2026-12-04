@@ -1,7 +1,8 @@
 import { ImageResponse } from "next/og";
 import { notFound } from "next/navigation";
 import { loadJostBold } from "@/lib/og-font";
-import { defaultLocale, getContent, isValidLocale } from "@/lib/content";
+import { getContent } from "@/lib/content";
+import { defaultLocale, isValidLocale } from "@/lib/locales";
 
 const size = { width: 1200, height: 630 };
 

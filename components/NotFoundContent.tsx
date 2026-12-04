@@ -2,8 +2,11 @@
 
 import Link from "next/link";
 import { useEffect, useSyncExternalStore } from "react";
-import { defaultLocale, getContent, isValidLocale } from "@/lib/content";
-import type { Locale } from "@/lib/content";
+import type { Content } from "@/lib/content";
+import { defaultLocale, isValidLocale } from "@/lib/locales";
+import type { Locale } from "@/lib/locales";
+
+export type NotFoundCopy = Content["notFound"] & { siteTitle: string };
 
 // The global 404 gets no route params; the proxy puts a locale at the start of
 // every page URL, so the first path segment names it.
@@ -15,10 +18,9 @@ function getPathLocale(): Locale {
 const subscribe = () => () => {};
 const getServerLocale = (): Locale => defaultLocale;
 
-export function NotFoundContent() {
+export function NotFoundContent({ copy }: { copy: Record<Locale, NotFoundCopy> }) {
   const locale = useSyncExternalStore(subscribe, getPathLocale, getServerLocale);
-  const { meta, notFound } = getContent(locale);
-  const { title, overline, heading, message, backLabel } = notFound;
+  const { siteTitle, title, overline, heading, message, backLabel } = copy[locale];
 
   // The global 404 document is static and declares lang="en"
   useEffect(() => {
@@ -28,7 +30,7 @@ export function NotFoundContent() {
   return (
     <main className="flex min-h-svh items-center px-6 lg:px-12">
       {/* Rendered here rather than as metadata so it follows the URL's locale; React hoists it into <head> */}
-      <title>{`${title} | ${meta.title}`}</title>
+      <title>{`${title} | ${siteTitle}`}</title>
       <div className="mx-auto w-full max-w-7xl">
         <p className="font-sans text-xs font-medium uppercase tracking-[0.2em] text-muted">
           {overline}

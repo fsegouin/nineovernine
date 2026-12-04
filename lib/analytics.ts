@@ -1,5 +1,5 @@
 import { track } from "@vercel/analytics";
-import type { Locale } from "@/lib/content";
+import type { Locale } from "@/lib/locales";
 
 // The event catalogue. Properties never carry what a visitor typed (name, email,
 // message) or the email address itself. The page URL already records the locale.

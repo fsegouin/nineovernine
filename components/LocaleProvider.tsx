@@ -1,8 +1,8 @@
 "use client";
 
 import { createContext, useContext } from "react";
-import type { Locale } from "@/lib/content";
-import { defaultLocale } from "@/lib/content";
+import type { Locale } from "@/lib/locales";
+import { defaultLocale } from "@/lib/locales";
 
 const LocaleContext = createContext<Locale>(defaultLocale);
 

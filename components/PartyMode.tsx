@@ -3,12 +3,9 @@
 import { useCallback, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { useKonamiCode } from "@/hooks/useKonamiCode";
-import { useLocale } from "./LocaleProvider";
-import { getContent } from "@/lib/content";
 import { EASE } from "@/lib/motion";
 
-export function PartyModeProvider({ children }: { children: React.ReactNode }) {
-  const { partyToast } = getContent(useLocale()).easterEgg;
+export function PartyModeProvider({ children, toast }: { children: React.ReactNode; toast: string }) {
   const [active, setActive] = useState(false);
 
   const activate = useCallback(() => {
@@ -36,7 +33,7 @@ export function PartyModeProvider({ children }: { children: React.ReactNode }) {
             transition={{ duration: 0.4, ease: EASE }}
             className="pointer-events-none fixed bottom-8 left-1/2 z-[200] -translate-x-1/2 rounded-full bg-foreground px-5 py-2.5 text-sm font-medium text-background"
           >
-            {partyToast}
+            {toast}
           </motion.div>
         )}
       </AnimatePresence>
