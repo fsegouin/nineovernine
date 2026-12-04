@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import { motion } from "motion/react";
 import { TextReveal, estimateStreamDuration } from "./TextReveal";
 import { DitherField, pulseDitherAt } from "./DitherField";
@@ -10,6 +11,10 @@ import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
 
 // On a first visit the hero waits for the Navigation entrance sequence to finish
 const FIRST_VISIT_DELAY = 3.0;
+// The scroll hint pulses a few times once it appears, then rests as a full line:
+// motion that starts on its own must stop within 5 seconds (WCAG 2.2.2)
+const SCROLL_HINT_KEYFRAMES = [0, 1, 0, 1, 0, 1];
+const SCROLL_HINT_DURATION = 5;
 // Brief pause between headline lines, like hitting Enter
 const LINE_PAUSE = 0.25;
 
@@ -37,6 +42,12 @@ export function HeroSection({ hero }: { hero: Content["hero"] }) {
 
   // entranceWaiting: first visit, not ready yet → description/indicator hidden
   const entranceWaiting = isFirstVisit && !ready;
+  // The scroll hint fades in late only when this mount waited for the entrance; otherwise
+  // it shows from the first paint. A delayed keyframe animation holds its first keyframe
+  // (scaleY 0), so delaying the pulse there would hide the line until the headline ends.
+  const [hintFadesIn, setHintFadesIn] = useState(false);
+  if (entranceWaiting && !hintFadesIn) setHintFadesIn(true);
+  const hintDelay = hintFadesIn ? line3End + 0.8 : 0;
 
   return (
     <section className="relative flex min-h-[90vh] items-end overflow-hidden px-6 pb-24 pt-32 lg:px-12">
@@ -103,12 +114,13 @@ export function HeroSection({ hero }: { hero: Content["hero"] }) {
             </span>
             <motion.div
               className="h-8 w-px bg-muted"
-              animate={reduceMotion ? { scaleY: 1 } : { scaleY: [0, 1, 0] }}
-              transition={{
-                duration: 2,
-                repeat: Infinity,
-                ease: "easeInOut",
-              }}
+              // The pulse starts at scaleY 0; a line server-rendered at full length would blink out when it begins
+              initial={{ scaleY: 0 }}
+              animate={reduceMotion ? { scaleY: 1 } : entranceWaiting ? { scaleY: 0 } : { scaleY: SCROLL_HINT_KEYFRAMES }}
+              transition={entranceWaiting
+                ? { duration: 0 }
+                : { duration: SCROLL_HINT_DURATION, delay: hintDelay, ease: "easeInOut" }
+              }
               style={{ transformOrigin: "top" }}
             />
           </div>
