@@ -71,8 +71,10 @@ export function Navigation() {
 
   const handleAnchorClick = useCallback(
     (e: React.MouseEvent<HTMLAnchorElement>, hash?: string) => {
-      // Only smooth-scroll when already on the home page
+      // Only smooth-scroll when already on the home page; modified clicks (new tab,
+      // new window) keep the link's default behaviour
       if (!hash || pathname !== localePath) return;
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
 
       const target = document.querySelector(hash);
       if (target && lenisRef.current) {
