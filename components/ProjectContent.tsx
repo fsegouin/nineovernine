@@ -12,6 +12,9 @@ import { EASE } from "@/lib/motion";
 import { LoopingVideo } from "./LoopingVideo";
 import { trackEvent } from "@/lib/analytics";
 
+// handleBack waits this long for the exit animation before navigating
+const EXIT_DURATION_S = 0.3;
+
 export function ProjectContent({
   project,
   nextProject,
@@ -33,7 +36,7 @@ export function ProjectContent({
     setExiting(true);
     setTimeout(() => {
       navigateBack();
-    }, 300);
+    }, EXIT_DURATION_S * 1000);
   };
 
   const handleNext = (e: React.MouseEvent<HTMLAnchorElement>) => {
@@ -53,7 +56,7 @@ export function ProjectContent({
   return (
     <motion.div
       animate={exiting ? { opacity: 0, y: -20 } : {}}
-      transition={{ duration: 0.3, ease: EASE }}
+      transition={{ duration: EXIT_DURATION_S, ease: EASE }}
     >
       <div className="relative mx-auto max-w-7xl px-6 pt-6 lg:px-12 lg:pt-12">
         <motion.div

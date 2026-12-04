@@ -16,6 +16,8 @@ const LOGO_CLICKS_TO_MORPH = 9;
 const LOGO_CLICK_WINDOW_MS = 2000;
 const LOGO_MORPH_MS = 3000;
 const ANCHOR_SCROLL_OFFSET = -64;
+const NAV_ITEMS_ENTRANCE_DELAY_S = 2.2;
+const NAV_ITEM_STAGGER_S = 0.15;
 
 export function Navigation() {
   const locale = useLocale();
@@ -159,7 +161,7 @@ export function Navigation() {
                   : { opacity: 1, y: 0 }
                 }
                 transition={entranceActive
-                  ? { duration: 0.5, delay: 2.2 + i * 0.15, ease: EASE }
+                  ? { duration: 0.5, delay: NAV_ITEMS_ENTRANCE_DELAY_S + i * NAV_ITEM_STAGGER_S, ease: EASE }
                   : { duration: 0 }
                 }
               >
@@ -183,7 +185,7 @@ export function Navigation() {
                 : { opacity: 1, y: 0 }
               }
               transition={entranceActive
-                ? { duration: 0.5, delay: 2.2 + links.length * 0.15, ease: EASE }
+                ? { duration: 0.5, delay: NAV_ITEMS_ENTRANCE_DELAY_S + links.length * NAV_ITEM_STAGGER_S, ease: EASE }
                 : { duration: 0 }
               }
             >
