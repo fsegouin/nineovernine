@@ -133,36 +133,9 @@ export function ProjectContent({
               <p className="mt-2 font-display text-lg font-semibold">
                 {project.year}
               </p>
-              {project.role && (
-                <>
-                  <p className="mt-6 font-sans text-xs font-medium uppercase tracking-[0.2em] text-muted">
-                    {roleLabel}
-                  </p>
-                  <p className="mt-2 font-sans text-base">
-                    {project.role}
-                  </p>
-                </>
-              )}
-              {project.agency && (
-                <>
-                  <p className="mt-6 font-sans text-xs font-medium uppercase tracking-[0.2em] text-muted">
-                    {agencyLabel}
-                  </p>
-                  <p className="mt-2 font-sans text-base">
-                    {project.agency}
-                  </p>
-                </>
-              )}
-              {project.client && (
-                <>
-                  <p className="mt-6 font-sans text-xs font-medium uppercase tracking-[0.2em] text-muted">
-                    {clientLabel}
-                  </p>
-                  <p className="mt-2 font-sans text-base">
-                    {project.client}
-                  </p>
-                </>
-              )}
+              {project.role && <MetaItem label={roleLabel} value={project.role} />}
+              {project.agency && <MetaItem label={agencyLabel} value={project.agency} />}
+              {project.client && <MetaItem label={clientLabel} value={project.client} />}
               <p className="mt-8 font-sans text-xs font-medium uppercase tracking-[0.2em] text-muted">
                 {overviewLabel}
               </p>
@@ -316,6 +289,17 @@ function Gallery({ items, title, altTemplate }: { items: GalleryItem[]; title: s
   }
 
   return <div className="mt-24 space-y-6">{rows}</div>;
+}
+
+function MetaItem({ label, value }: { label: string; value: string }) {
+  return (
+    <>
+      <p className="mt-6 font-sans text-xs font-medium uppercase tracking-[0.2em] text-muted">
+        {label}
+      </p>
+      <p className="mt-2 font-sans text-base">{value}</p>
+    </>
+  );
 }
 
 function GalleryMedia({
