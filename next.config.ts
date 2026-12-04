@@ -1,8 +1,8 @@
 import type { NextConfig } from "next";
 
-// Script and style sources are not restricted: the theme, entrance and JSON-LD
-// scripts are inline and Next.js inlines its own bootstrap scripts, so a strict
-// script-src needs per-request nonces, which would turn off static rendering.
+// Script and style sources are not restricted: the theme and entrance scripts are
+// inline and Next.js inlines its own bootstrap scripts, so a strict script-src
+// needs per-request nonces, which would turn off static rendering.
 const contentSecurityPolicy = [
   "base-uri 'self'",
   "object-src 'none'",
