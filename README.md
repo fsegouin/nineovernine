@@ -37,7 +37,8 @@ pnpm generate:posters # Regenerate video posters only
 app/
   globals.css         # Design tokens, Tailwind config, global rules
   global-not-found.tsx # Styled 404 for every unmatched URL (experimental.globalNotFound)
-  robots.ts           # Allows all crawlers
+  robots.ts           # Allows all crawlers and points them at the sitemap
+  sitemap.ts          # Sitemap of every page in each locale, with hreflang alternates
   9/                  # /9 easter egg page with its own root layout (excluded from the locale redirect)
   api/contact/route.ts # Contact form endpoint (sends mail through Resend)
   [locale]/
