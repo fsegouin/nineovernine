@@ -32,7 +32,10 @@ export function ProjectContent({
   // activeSlug clears mid-crossfade and must not flip it.
   const [directLand] = useState(() => !activeSlug);
 
-  const handleBack = () => {
+  const handleBack = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    // Modified clicks (new tab, new window) keep the link's default behaviour
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+    e.preventDefault();
     setExiting(true);
     setTimeout(() => {
       navigateBack();
@@ -109,13 +112,13 @@ export function ProjectContent({
         transition={{ duration: 0.7, delay: directLand ? 0.5 : 0.4, ease: EASE }}
       >
         <div className="mx-auto max-w-7xl px-6 py-16 lg:px-12 lg:py-24">
-          <button
-            type="button"
+          <Link
+            href={`/${locale}/#work`}
             onClick={handleBack}
-            className="font-sans text-sm text-muted transition-colors hover:text-foreground"
+            className="inline-block font-sans text-sm text-muted transition-colors hover:text-foreground"
           >
             <span aria-hidden="true">&larr;</span> {backLabel}
-          </button>
+          </Link>
 
           <div className="mt-12 grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
             <div className="lg:col-span-7">
