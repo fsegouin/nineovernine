@@ -1,14 +1,11 @@
 "use client";
 
-import { createContext, useCallback, useContext, useState } from "react";
+import { useCallback, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { useKonamiCode } from "@/hooks/useKonamiCode";
 import { useLocale } from "./LocaleProvider";
 import { getContent } from "@/lib/content";
 import { EASE } from "@/lib/motion";
-
-const PartyContext = createContext(false);
-export const usePartyMode = () => useContext(PartyContext);
 
 export function PartyModeProvider({ children }: { children: React.ReactNode }) {
   const { partyToast } = getContent(useLocale()).easterEgg;
@@ -27,7 +24,7 @@ export function PartyModeProvider({ children }: { children: React.ReactNode }) {
   useKonamiCode(activate);
 
   return (
-    <PartyContext value={active}>
+    <>
       {children}
       <AnimatePresence>
         {active && (
@@ -43,6 +40,6 @@ export function PartyModeProvider({ children }: { children: React.ReactNode }) {
           </motion.div>
         )}
       </AnimatePresence>
-    </PartyContext>
+    </>
   );
 }
