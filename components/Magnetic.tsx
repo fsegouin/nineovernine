@@ -1,7 +1,10 @@
 "use client";
 
-import { useRef, useState } from "react";
-import { motion } from "motion/react";
+import { useRef } from "react";
+import { motion, useSpring } from "motion/react";
+import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
+
+const SPRING = { stiffness: 200, damping: 15, mass: 0.5 };
 
 interface MagneticProps {
   children: React.ReactNode;
@@ -15,26 +18,39 @@ export function Magnetic({
   className,
 }: MagneticProps) {
   const ref = useRef<HTMLDivElement>(null);
-  const [pos, setPos] = useState({ x: 0, y: 0 });
+  // Motion values move the element without re-rendering it on every mousemove
+  const x = useSpring(0, SPRING);
+  const y = useSpring(0, SPRING);
+  // useSpring ignores MotionConfig reducedMotion, so reduced motion jumps instead of springing
+  const prefersReducedMotion = usePrefersReducedMotion();
+
+  const moveTo = (nextX: number, nextY: number) => {
+    if (prefersReducedMotion) {
+      x.jump(nextX);
+      y.jump(nextY);
+    } else {
+      x.set(nextX);
+      y.set(nextY);
+    }
+  };
 
   const handleMouseMove = (e: React.MouseEvent) => {
     if (!ref.current) return;
     const rect = ref.current.getBoundingClientRect();
-    setPos({
-      x: (e.clientX - (rect.left + rect.width / 2)) * strength,
-      y: (e.clientY - (rect.top + rect.height / 2)) * strength,
-    });
+    moveTo(
+      (e.clientX - (rect.left + rect.width / 2)) * strength,
+      (e.clientY - (rect.top + rect.height / 2)) * strength,
+    );
   };
 
-  const handleMouseLeave = () => setPos({ x: 0, y: 0 });
+  const handleMouseLeave = () => moveTo(0, 0);
 
   return (
     <motion.div
       ref={ref}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
-      animate={{ x: pos.x, y: pos.y }}
-      transition={{ type: "spring", stiffness: 200, damping: 15, mass: 0.5 }}
+      style={{ x, y }}
       className={className}
     >
       {children}
