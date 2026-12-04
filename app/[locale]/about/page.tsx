@@ -48,7 +48,6 @@ export default async function AboutPage({
 
   return (
     <>
-      {/* Hero */}
       <section className="px-6 pb-24 pt-32 lg:px-12 lg:pb-32 lg:pt-40">
         <div className="mx-auto max-w-7xl">
           <FadeIn>
@@ -59,7 +58,6 @@ export default async function AboutPage({
         </div>
       </section>
 
-      {/* Founder */}
       <section className="border-t border-border px-6 py-24 lg:px-12 lg:py-32">
         <div className="mx-auto grid max-w-7xl grid-cols-1 gap-12 md:grid-cols-12 lg:gap-16">
           <FadeIn className="md:col-span-7">
@@ -94,7 +92,6 @@ export default async function AboutPage({
         </div>
       </section>
 
-      {/* Vision */}
       <section className="px-6 py-24 lg:px-12 lg:py-32">
         <div className="mx-auto max-w-3xl text-center">
           <FadeIn direction="none">
@@ -115,7 +112,6 @@ export default async function AboutPage({
         </div>
       </section>
 
-      {/* Values */}
       <section className="border-t border-border px-6 py-24 lg:px-12 lg:py-32">
         <div className="mx-auto max-w-7xl">
           <FadeIn>
