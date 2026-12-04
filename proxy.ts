@@ -9,9 +9,14 @@ function negotiateLocale(acceptLanguage: string | null): Locale {
   const preferred = acceptLanguage
     .split(",")
     .map((part) => {
-      const [lang, q] = part.trim().split(";q=");
-      return { lang: lang.split("-")[0].toLowerCase(), q: q ? parseFloat(q) : 1 };
+      // RFC 9110 allows whitespace around ";" before the weight: "fr; q=0.8"
+      const [range, ...params] = part.split(";").map((s) => s.trim());
+      const weight = params.find((p) => p.toLowerCase().startsWith("q="));
+      const q = weight === undefined ? 1 : Number(weight.slice(2));
+      return { lang: range.split("-")[0].toLowerCase(), q: Number.isNaN(q) ? 0 : q };
     })
+    // q=0 means "not acceptable"
+    .filter(({ q }) => q > 0)
     .sort((a, b) => b.q - a.q);
 
   for (const { lang } of preferred) {
