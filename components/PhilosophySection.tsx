@@ -15,7 +15,7 @@ export function PhilosophySection({ locale }: { locale: Locale }) {
           </FadeIn>
 
           <FadeIn className="lg:col-span-5" delay={0.2}>
-            <p className="font-sans text-xs font-medium uppercase tracking-[0.2em] text-background/40">
+            <p className="font-sans text-xs font-medium uppercase tracking-[0.2em] text-background/60">
               {label}
             </p>
             {paragraphs.map((text, i) => (

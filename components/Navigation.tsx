@@ -197,7 +197,7 @@ export function Navigation() {
         <button
           ref={menuButtonRef}
           type="button"
-          className="-m-3 flex flex-col gap-1.5 p-3 sm:hidden"
+          className="-m-3 flex flex-col gap-1.5 p-3 sm:hidden forced-colors:*:bg-[color:CanvasText]"
           onClick={() => setMenuOpen((open) => !open)}
           aria-label={menuLabel}
           aria-expanded={menuOpen}

@@ -247,7 +247,7 @@ export function ContactForm() {
                       setError(null);
                       setData((d) => ({ ...d, [currentStep.field]: e.target.value }));
                     }}
-                    className="w-full border-b-2 border-border bg-transparent py-3 font-sans text-lg text-foreground outline-none transition-colors duration-300 placeholder:text-muted focus:border-foreground"
+                    className="w-full border-b-2 border-muted bg-transparent py-3 font-sans text-lg text-foreground focus:outline-hidden transition-colors duration-300 placeholder:text-muted focus:border-foreground"
                     autoComplete={currentStep.field === "email" ? "email" : "name"}
                     aria-required="true"
                     aria-label={currentStep.question}
@@ -267,7 +267,7 @@ export function ContactForm() {
                           onClick={() => toggleService(option)}
                           className={`rounded-full border px-4 py-2 font-sans text-sm transition-colors ${
                             selected
-                              ? "border-foreground bg-foreground text-background"
+                              ? "border-foreground bg-foreground text-background forced-colors:border-[color:Highlight] forced-colors:bg-[color:Highlight] forced-colors:text-[color:HighlightText] forced-colors:[forced-color-adjust:none]"
                               : "border-border text-muted hover:border-foreground hover:text-foreground"
                           }`}
                           animate={{ scale: selected ? 1.02 : 1 }}
@@ -293,7 +293,7 @@ export function ContactForm() {
                     aria-label={currentStep.question}
                     aria-invalid={error ? true : undefined}
                     aria-describedby={error ? "contact-form-error" : undefined}
-                    className="w-full resize-none border-b-2 border-border bg-transparent py-3 font-sans text-lg text-foreground outline-none transition-colors duration-300 placeholder:text-muted focus:border-foreground"
+                    className="w-full resize-none border-b-2 border-muted bg-transparent py-3 font-sans text-lg text-foreground focus:outline-hidden transition-colors duration-300 placeholder:text-muted focus:border-foreground"
                   />
                 ) : null}
               </div>
@@ -324,7 +324,7 @@ export function ContactForm() {
                   aria-disabled={status === "submitting" || undefined}
                   aria-busy={status === "submitting"}
                   aria-label={status === "submitting" ? submitLabel : undefined}
-                  className="group inline-flex items-center gap-2 rounded-full bg-foreground px-6 py-3 font-sans text-sm font-medium text-background transition-opacity aria-disabled:opacity-50"
+                  className="group inline-flex items-center gap-2 rounded-full bg-foreground px-6 py-3 font-sans text-sm font-medium text-background transition-opacity aria-disabled:opacity-50 forced-colors:border forced-colors:border-[color:ButtonText]"
                   whileHover={{ scale: 1.02 }}
                   whileTap={{ scale: 0.98 }}
                 >
