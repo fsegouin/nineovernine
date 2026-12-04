@@ -66,19 +66,22 @@ components/
   ContactForm.tsx     # Multi-step contact form
   EmailLink.tsx       # mailto link that records email_link_clicked
   LoopingVideo.tsx    # Muted looping video, paused under reduced motion
+  PausableVideo.tsx   # Looping video with a pause/play control (project hero and gallery)
   MotionPreferences.tsx # MotionConfig honouring prefers-reduced-motion
   NotFoundContent.tsx # 404 body, localised from the URL's locale segment
 hooks/
   useKonamiCode.ts    # Konami code listener
   usePrefersReducedMotion.ts # Hydration-safe reduced-motion preference
 lib/
-  content.ts          # Locale-aware content loader (getContent, locale helpers)
+  content.ts          # Server-only content loader (getContent)
   content/en.json     # English copy, metadata and project data
   content/fr.json     # French copy, metadata and project data
+  locales.ts          # Locale type and helpers, safe to import from client components
   projects.ts         # Project types and lookup helpers
   jsonld.ts           # JSON-LD structured data helpers
   analytics.ts        # Typed Vercel Analytics event catalogue (trackEvent)
-  contact.ts          # Contact field limits and service options (form + API route)
+  color.ts            # Hex colour parsing shared by the grain tile and the dither field
+  contact.ts          # Contact field limits (form + API route)
   document.ts         # Viewport and the pre-paint theme and entrance scripts
   fonts.ts            # Jost and Inter via next/font/local
   motion.ts           # Shared EASE curve
@@ -131,6 +134,7 @@ Three-layer system to prevent FOUC:
 - Server components by default; `"use client"` only when needed (interactivity, browser APIs, Motion, context)
 - Named exports for components, default exports for pages
 - Copy and project data live in `lib/content/{en,fr}.json`, read through `getContent(locale)` from `lib/content.ts`; keep both files in the same shape
+- `lib/content.ts` is server-only, so the browser bundle carries no copy: server pages and layouts pass each client component the slice it renders as props (`Content["nav"]`, `ProjectCardData`, and so on). Client code imports locale helpers from `lib/locales.ts` and only types from `lib/content.ts` and `lib/projects.ts`
 - `Magnetic` wrapper used on interactive elements: logo (0.2), nav links (0.3), theme toggle (0.4), email link (0.15)
 
 ## Special Features
@@ -142,10 +146,11 @@ Three-layer system to prevent FOUC:
 - **i18n**: `en` and `fr` under `app/[locale]/`. `proxy.ts` redirects unprefixed paths using the `NEXT_LOCALE` cookie, then `Accept-Language`. `/9` and `/api` are excluded from the redirect
 - **Contact form**: `ContactForm` posts JSON to `app/api/contact/route.ts`, which sends mail through Resend and needs `RESEND_API_KEY`. Each payload carries a `submissionId` the route passes to Resend as an idempotency key, so a retry after a timed-out send never mails twice. Rejections are logged by reason only, never with the visitor's input
 - **Rate limiting**: the Vercel Firewall custom rule "Rate limit contact form" allows 10 `POST /api/contact` per hour per IP and returns 429 after that (managed with `vercel firewall rules`, not in the repo). The route's in-memory limiter is a per-instance backstop
-- **Analytics**: Vercel Web Analytics page views plus custom events (Pro plan), all sent through `trackEvent` in `lib/analytics.ts`. Add new events to its `Events` type; never put visitor input or the email address in a property
+- **Analytics**: Vercel Web Analytics page views plus custom events (Pro plan), all sent through `trackEvent` in `lib/analytics.ts`. Add new events to its `Events` type; `contact_step` is sent once per step per form session; never put visitor input or the email address in a property
 - **Easter eggs**: `/9` page, `PartyMode` (triggered by `useKonamiCode`), `ConsoleMessage`
 - **Hero dither field**: a grid of dots (8px cells) driven by Perlin noise, with a cursor flashlight, a scatter while the cursor moves, a ripple on click, and a pulse at each character the headline types (`TextReveal`'s `onType` calls `pulseDitherAt`). It renders in a worker on an OffscreenCanvas with WebGL2, capped at about 60fps (30fps when idle), paused off-screen and in hidden tabs; without WebGL2 it falls back to Canvas 2D in the same worker
 - **Reduced motion**: `MotionPreferences` wraps the app in `MotionConfig reducedMotion="user"`; Lenis, the cursor trail, the dither noise, looping videos and party-mode CSS also stand down when `prefers-reduced-motion: reduce`
+- **Pausing motion** (WCAG 2.2.2): project hero and gallery videos render through `PausableVideo`, whose pause/play button overrides the motion preference for that clip; the hero scroll hint pulses for 5 seconds and then rests
 - **Root layouts**: `app/[locale]/layout.tsx` and `app/9/layout.tsx` are both root layouts (there is no `app/layout.tsx`), so `<html lang>` is server-rendered
 - **404s**: with no root layout there is no root `not-found.js`, and a `notFound()` thrown while rendering under `[locale]` errors instead of rendering one. So `[locale]` and `projects/[slug]` set `dynamicParams = false`, which makes unknown locales and slugs unmatched URLs, and every unmatched URL renders `app/global-not-found.tsx`. Prefer that over `notFound()` in new routes
 - **Reduced-motion markup**: branch rendered markup on `usePrefersReducedMotion()`, not Motion's `useReducedMotion()`, which reads the media query during hydration and mismatches the server HTML

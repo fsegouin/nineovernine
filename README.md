@@ -77,19 +77,22 @@ components/
   ContactForm.tsx     # Multi-step contact form
   EmailLink.tsx       # mailto link that records email_link_clicked
   LoopingVideo.tsx    # Muted looping video, paused under reduced motion
+  PausableVideo.tsx   # Looping video with a pause/play control (project hero and gallery)
   MotionPreferences.tsx # MotionConfig honouring prefers-reduced-motion
   NotFoundContent.tsx # 404 body, localised from the URL's locale segment
 hooks/
   useKonamiCode.ts    # Konami code listener
   usePrefersReducedMotion.ts # Hydration-safe reduced-motion preference
 lib/
-  content.ts          # Locale-aware content loader (getContent, locale helpers)
+  content.ts          # Server-only content loader (getContent)
   content/en.json     # English copy, metadata and project data
   content/fr.json     # French copy, metadata and project data
+  locales.ts          # Locale type and helpers, safe to import from client components
   projects.ts         # Project types and lookup helpers
   jsonld.ts           # JSON-LD structured data helpers
   analytics.ts        # Typed Vercel Analytics event catalogue (trackEvent)
-  contact.ts          # Contact field limits and service options (form + API route)
+  color.ts            # Hex colour parsing shared by the grain tile and the dither field
+  contact.ts          # Contact field limits (form + API route)
   document.ts         # Viewport and the pre-paint theme and entrance scripts
   fonts.ts            # Jost and Inter via next/font/local
   motion.ts           # Shared EASE curve
