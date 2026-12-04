@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import { parseHexColor } from "@/lib/color";
 import { getThemeClass } from "@/lib/theme-class";
 
 /**
@@ -16,12 +17,6 @@ const SPECKLE_ALPHA_LIGHT = 13;
 const SPECKLE_CHANCE_DARK = 0.12;
 const SPECKLE_ALPHA_DARK = 10;
 
-function hexToRgb(hex: string): [number, number, number] {
-  const m = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex);
-  if (!m) return [0, 0, 0];
-  return [parseInt(m[1], 16), parseInt(m[2], 16), parseInt(m[3], 16)];
-}
-
 function generateNoiseTile(fg: string, isDark: boolean): string {
   const canvas = document.createElement("canvas");
   canvas.width = TILE_SIZE;
@@ -29,7 +24,7 @@ function generateNoiseTile(fg: string, isDark: boolean): string {
   const ctx = canvas.getContext("2d");
   if (!ctx) return "";
 
-  const [r, g, b] = hexToRgb(fg);
+  const [r, g, b] = parseHexColor(fg) ?? [0, 0, 0];
   const chance = isDark ? SPECKLE_CHANCE_DARK : SPECKLE_CHANCE_LIGHT;
   const alpha = isDark ? SPECKLE_ALPHA_DARK : SPECKLE_ALPHA_LIGHT;
   const imageData = ctx.createImageData(TILE_SIZE, TILE_SIZE);

@@ -1,6 +1,7 @@
 "use client";
 
 import { memo, useEffect, useRef } from "react";
+import { parseHexColor } from "@/lib/color";
 import { getThemeClass } from "@/lib/theme-class";
 
 function getForegroundColor(): string {
@@ -10,13 +11,8 @@ function getForegroundColor(): string {
 }
 
 function hexToRgb(hex: string): { r: number; g: number; b: number } {
-  const result = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex);
-  if (!result) return { r: 250, g: 250, b: 250 };
-  return {
-    r: parseInt(result[1], 16),
-    g: parseInt(result[2], 16),
-    b: parseInt(result[3], 16),
-  };
+  const [r, g, b] = parseHexColor(hex) ?? [250, 250, 250];
+  return { r, g, b };
 }
 
 const PULSE_EVENT = "dither:pulse";
