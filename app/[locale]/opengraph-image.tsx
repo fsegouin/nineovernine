@@ -2,9 +2,10 @@ import { ImageResponse } from "next/og";
 import { notFound } from "next/navigation";
 import { loadJostBold } from "@/lib/og-font";
 import { getContent } from "@/lib/content";
-import { isValidLocale } from "@/lib/locales";
+import { defaultLocale, isValidLocale } from "@/lib/locales";
 
-export const alt = "Nine Over Nine";
+// A static alt cannot vary by locale; the site title is the same in every locale
+export const alt = getContent(defaultLocale).meta.title;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 

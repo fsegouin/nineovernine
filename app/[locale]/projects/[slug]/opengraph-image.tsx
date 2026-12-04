@@ -85,7 +85,7 @@ export default async function Image({
             textTransform: "uppercase" as const,
           }}
         >
-          Nine Over Nine
+          {getContent(locale).meta.title}
         </div>
       </div>
     ),
