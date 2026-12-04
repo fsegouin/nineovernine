@@ -201,7 +201,9 @@
     "nextLabel": "Projet suivant",
     "visitLabel": "Voir le projet",
     "newTabLabel": "(s'ouvre dans un nouvel onglet)",
-    "galleryAlt": "{title}, détail {n}"
+    "galleryAlt": "{title}, détail {n}",
+    "pauseVideoLabel": "Mettre la vidéo en pause",
+    "playVideoLabel": "Lire la vidéo"
   },
   "projects": [
     {

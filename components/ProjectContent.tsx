@@ -10,6 +10,7 @@ import { useLocale } from "./LocaleProvider";
 import type { Content } from "@/lib/content";
 import { EASE } from "@/lib/motion";
 import { LoopingVideo } from "./LoopingVideo";
+import { PausableVideo } from "./PausableVideo";
 import { trackEvent } from "@/lib/analytics";
 
 // handleBack waits this long for the exit animation before navigating
@@ -26,6 +27,7 @@ export function ProjectContent({
 }) {
   const locale = useLocale();
   const { backLabel, yearLabel, roleLabel, agencyLabel, clientLabel, overviewLabel, nextLabel, visitLabel, newTabLabel, galleryAlt } = labels;
+  const videoLabels = { pauseLabel: labels.pauseVideoLabel, playLabel: labels.playVideoLabel };
   const nextRef = useRef<HTMLDivElement>(null);
   const nextVideo = nextProject.cardVideo ?? nextProject.heroVideo;
   const [exiting, setExiting] = useState(false);
@@ -70,7 +72,9 @@ export function ProjectContent({
           transition={directLand ? { duration: 0.8, ease: EASE } : undefined}
         >
           {project.heroVideo ? (
-            <LoopingVideo
+            <PausableVideo
+              label={project.heroAlt ?? project.title}
+              {...videoLabels}
               className="aspect-video w-full object-cover"
               poster={project.heroVideo.poster}
               webm={project.heroVideo.webm}
@@ -151,7 +155,7 @@ export function ProjectContent({
           </div>
 
           {project.gallery && project.gallery.length > 0 ? (
-            <Gallery items={project.gallery} title={project.title} altTemplate={galleryAlt} />
+            <Gallery items={project.gallery} title={project.title} altTemplate={galleryAlt} videoLabels={videoLabels} />
           ) : (
             <div className="mt-24 space-y-6">
               <div className="aspect-video w-full bg-muted/10" />
@@ -235,7 +239,19 @@ export function ProjectContent({
   );
 }
 
-function Gallery({ items, title, altTemplate }: { items: GalleryItem[]; title: string; altTemplate: string }) {
+type VideoLabels = { pauseLabel: string; playLabel: string };
+
+function Gallery({
+  items,
+  title,
+  altTemplate,
+  videoLabels,
+}: {
+  items: GalleryItem[];
+  title: string;
+  altTemplate: string;
+  videoLabels: VideoLabels;
+}) {
   const altFor = (n: number) => altTemplate.replace("{title}", () => title).replace("{n}", String(n));
   const halfPairs: GalleryItem[][] = [];
   let halfBuffer: GalleryItem[] = [];
@@ -272,6 +288,7 @@ function Gallery({ items, title, altTemplate }: { items: GalleryItem[]; title: s
           alt={item.alt ?? altFor(detailNum)}
           square={false}
           sizes="100vw"
+          videoLabels={videoLabels}
         />
       );
       fullIdx++;
@@ -286,6 +303,7 @@ function Gallery({ items, title, altTemplate }: { items: GalleryItem[]; title: s
               alt={pairItem.alt ?? altFor(detailNum + j + 1)}
               square
               sizes="(min-width: 768px) 50vw, 100vw"
+              videoLabels={videoLabels}
             />
           ))}
         </div>
@@ -314,16 +332,20 @@ function GalleryMedia({
   alt,
   square,
   sizes,
+  videoLabels,
 }: {
   item: GalleryItem;
   alt: string;
   square: boolean;
   sizes: string;
+  videoLabels: VideoLabels;
 }) {
   const aspect = square ? "aspect-square" : "aspect-video";
   if (item.type === "video") {
     return (
-      <LoopingVideo
+      <PausableVideo
+        label={alt}
+        {...videoLabels}
         className={`${aspect} w-full object-cover bg-muted/10`}
         poster={item.poster}
         webm={item.webm}
