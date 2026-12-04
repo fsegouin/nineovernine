@@ -35,8 +35,11 @@ export function LoopingVideo({ webm, mp4, ...props }: LoopingVideoProps) {
     };
   }, []);
 
+  // No autoPlay attribute: the browser would start playback before hydration, ahead of
+  // the reduced-motion check; sync() starts it once the effect has run. preload keeps
+  // the buffering autoPlay gave, which the card transition needs to snapshot a frame.
   return (
-    <video ref={ref} autoPlay loop muted playsInline {...props}>
+    <video ref={ref} loop muted playsInline preload="auto" {...props}>
       {webm && <source src={webm} type="video/webm" />}
       {mp4 && <source src={mp4} type="video/mp4" />}
     </video>
