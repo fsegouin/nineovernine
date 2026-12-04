@@ -54,6 +54,8 @@ export function ContactForm() {
   // Set when a step change should move focus. The next step only mounts once the
   // previous one has animated out, so focus is applied by the new control's ref.
   const pendingFocus = useRef(false);
+  // Highest step already reported, so going Back and forward again never counts a step twice
+  const furthestStepTracked = useRef(0);
   // One key per submitted payload: a retry of the same message reuses it, so the route
   // can ask Resend not to send it twice when the first attempt was delivered but timed out
   const submission = useRef<{ payload: string; key: string | undefined } | null>(null);
@@ -111,7 +113,10 @@ export function ContactForm() {
     }
     setError(null);
     if (step < totalSteps - 1) {
-      trackEvent("contact_step", { step: step + 1 });
+      if (step + 1 > furthestStepTracked.current) {
+        furthestStepTracked.current = step + 1;
+        trackEvent("contact_step", { step: step + 1 });
+      }
       goToStep(step + 1);
     } else {
       void submit();
