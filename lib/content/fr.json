@@ -219,21 +219,24 @@
           "mp4": "/projects/volvo-penta-ips/2b5b8e154345.mp4",
           "webm": "/projects/volvo-penta-ips/2b5b8e154345.webm",
           "layout": "full",
-          "poster": "/projects/volvo-penta-ips/2b5b8e154345-poster.webp"
+          "poster": "/projects/volvo-penta-ips/2b5b8e154345-poster.webp",
+          "alt": "Écran sur la propulsion hybride : un schéma du bateau vu de dessus, flux d'énergie animés, défile vers la transmission en 3D"
         },
         {
           "type": "image",
           "src": "/projects/volvo-penta-ips/f1c0b5b306a8.webp",
           "layout": "half",
           "position": "center",
-          "blurDataURL": "data:image/webp;base64,UklGRj4AAABXRUJQVlA4IDIAAACwAQCdASoKAAYABUB8JZwAAlrswYGgAPlgsZqPwz4+yFQ39ZZ0fmXJG9GVBidg6EAAAA=="
+          "blurDataURL": "data:image/webp;base64,UklGRj4AAABXRUJQVlA4IDIAAACwAQCdASoKAAYABUB8JZwAAlrswYGgAPlgsZqPwz4+yFQ39ZZ0fmXJG9GVBidg6EAAAA==",
+          "alt": "Une main s'approche d'un écran tactile encadré de bois, près d'un joystick de bateau exposé sous une vitrine transparente"
         },
         {
           "type": "image",
           "src": "/projects/volvo-penta-ips/a6da11ed2b78.webp",
           "layout": "half",
           "position": "left",
-          "blurDataURL": "data:image/webp;base64,UklGRkIAAABXRUJQVlA4IDYAAADwAQCdASoKAAYABUB8JQBOgCIGhIZGqAAA/qYAGMwmAhZ+Feh9eKmK0QitzFdNbQZEG98AAAA="
+          "blurDataURL": "data:image/webp;base64,UklGRkIAAABXRUJQVlA4IDYAAADwAQCdASoKAAYABUB8JQBOgCIGhIZGqAAA/qYAGMwmAhZ+Feh9eKmK0QitzFdNbQZEG98AAAA=",
+          "alt": "Gros plan sur un écran tactile : carte côtière bleue, repère d'itinéraire et titre « A seamless shift into silence »"
         }
       ],
       "role": "Directeur Développement Créatif",
@@ -241,7 +244,8 @@
       "client": "Volvo Penta",
       "credit": "Images avec l'aimable autorisation de AKQA et Volvo Penta",
       "clientUrl": "https://www.volvopenta.com/marine/the-all-new-volvo-penta-ips-experience/",
-      "heroBlur": "data:image/webp;base64,UklGRkAAAABXRUJQVlA4IDQAAADQAQCdASoKAAYABUB8JQBOgCBqMcY+AAD+SQpThIz2wejKQVphz5DBYGriXF8SF4AsXAIA"
+      "heroBlur": "data:image/webp;base64,UklGRkAAAABXRUJQVlA4IDQAAADQAQCdASoKAAYABUB8JQBOgCBqMcY+AAD+SQpThIz2wejKQVphz5DBYGriXF8SF4AsXAIA",
+      "heroAlt": "Stand d'exposition Volvo Penta : deux grands visuels bleus de mer arctique encadrent une table ronde à écrans tactiles"
     },
     {
       "slug": "safety-in-mind",
@@ -261,34 +265,39 @@
         "webm": "/projects/safety-in-mind/479253e302a8.webm",
         "poster": "/projects/safety-in-mind/479253e302a8-poster.webp"
       },
+      "heroAlt": "Écran de campagne Volvo : la question « Can love steer you wrong? » en capitales blanches sur un dégradé rouge orangé mouvant",
       "gallery": [
         {
           "type": "video",
           "mp4": "/projects/safety-in-mind/143e71436db6.mp4",
           "webm": "/projects/safety-in-mind/143e71436db6.webm",
           "layout": "full",
-          "poster": "/projects/safety-in-mind/143e71436db6-poster.webp"
+          "poster": "/projects/safety-in-mind/143e71436db6-poster.webp",
+          "alt": "Écrans du sondage sur fond de dégradés doux : une question apparaît, puis des réponses rondes et un champ de texte libre"
         },
         {
           "type": "video",
           "mp4": "/projects/safety-in-mind/dbc90d1ebc4a.mp4",
           "webm": "/projects/safety-in-mind/dbc90d1ebc4a.webm",
           "layout": "half",
-          "poster": "/projects/safety-in-mind/dbc90d1ebc4a-poster.webp"
+          "poster": "/projects/safety-in-mind/dbc90d1ebc4a-poster.webp",
+          "alt": "Dégradé abstrait ondulant lentement entre bleu profond et vert doux"
         },
         {
           "type": "video",
           "mp4": "/projects/safety-in-mind/cf0593cf1223.mp4",
           "webm": "/projects/safety-in-mind/cf0593cf1223.webm",
           "layout": "half",
-          "poster": "/projects/safety-in-mind/cf0593cf1223-poster.webp"
+          "poster": "/projects/safety-in-mind/cf0593cf1223-poster.webp",
+          "alt": "Dégradé abstrait rouge et orangé, lentement mouvant sur fond gris clair"
         },
         {
           "type": "video",
           "mp4": "/projects/safety-in-mind/bb13a7077dd4.mp4",
           "webm": "/projects/safety-in-mind/bb13a7077dd4.webm",
           "layout": "full",
-          "poster": "/projects/safety-in-mind/bb13a7077dd4-poster.webp"
+          "poster": "/projects/safety-in-mind/bb13a7077dd4-poster.webp",
+          "alt": "Écran géant incurvé en ville, au crépuscule : questions Volvo (« Is joy a safety hazard? ») et bus à impériale qui passent"
         }
       ],
       "role": "Directeur Développement Créatif",
@@ -311,21 +320,24 @@
           "type": "image",
           "src": "/projects/ambassadors-of-pride/1500deb3d847.webp",
           "layout": "full",
-          "blurDataURL": "data:image/webp;base64,UklGRkwAAABXRUJQVlA4IEAAAADQAQCdASoKAAYABUB8JZACdIExETZ8YAD9rsv2jEPMLXiwVxjaMC5V6CsV9fEb3Eo0fOlzV5BmS4tx3vq7wAAA"
+          "blurDataURL": "data:image/webp;base64,UklGRkwAAABXRUJQVlA4IEAAAADQAQCdASoKAAYABUB8JZACdIExETZ8YAD9rsv2jEPMLXiwVxjaMC5V6CsV9fEb3Eo0fOlzV5BmS4tx3vq7wAAA",
+          "alt": "Écrans du site, une couleur par ambassadeur : titres comme Meet « Khalid » sur un portrait en silhouette, bouton de pétition"
         },
         {
           "type": "video",
           "mp4": "/projects/ambassadors-of-pride/fb495eea82ff.mp4",
           "webm": "/projects/ambassadors-of-pride/fb495eea82ff.webm",
           "layout": "half",
-          "poster": "/projects/ambassadors-of-pride/fb495eea82ff-poster.webp"
+          "poster": "/projects/ambassadors-of-pride/fb495eea82ff-poster.webp",
+          "alt": "Silhouettes assises sur un tabouret, sur fonds rouge, jaune puis vert, avec des citations (« I have no place left to hide. »)"
         },
         {
           "type": "video",
           "mp4": "/projects/ambassadors-of-pride/d886a18f9a7d.mp4",
           "webm": "/projects/ambassadors-of-pride/d886a18f9a7d.webm",
           "layout": "half",
-          "poster": "/projects/ambassadors-of-pride/d886a18f9a7d-poster.webp"
+          "poster": "/projects/ambassadors-of-pride/d886a18f9a7d-poster.webp",
+          "alt": "Cartes imprimées « Ambassador of Pride » avec portrait masqué, présentées par paires en rouge, puis en jaune, puis en vert"
         }
       ],
       "role": "Directeur Développement Créatif",
@@ -333,7 +345,8 @@
       "client": "West Pride",
       "credit": "Images avec l'aimable autorisation de AKQA et West Pride",
       "clientUrl": "https://www.westpride.se/",
-      "heroBlur": "data:image/webp;base64,UklGRk4AAABXRUJQVlA4IEIAAADwAQCdASoKAAYABUB8JZgCdAEQFHx/FegA/oIZ/b0jDrn5ndXjVB5XaFIsy4BGs94fAAXc+6G3jNaqIJGZcnLSQAA="
+      "heroBlur": "data:image/webp;base64,UklGRk4AAABXRUJQVlA4IEIAAADwAQCdASoKAAYABUB8JZgCdAEQFHx/FegA/oIZ/b0jDrn5ndXjVB5XaFIsy4BGs94fAAXc+6G3jNaqIJGZcnLSQAA=",
+      "heroAlt": "Six portraits en contre-jour sur des panneaux aux couleurs de l'arc-en-ciel, visages masqués par deux bandes en signe égal"
     },
     {
       "slug": "fuzed",
@@ -349,31 +362,36 @@
           "type": "image",
           "src": "/projects/fuzed/35c56ab72900.webp",
           "layout": "full",
-          "blurDataURL": "data:image/webp;base64,UklGRkIAAABXRUJQVlA4IDYAAADQAQCdASoKAAcABUB8JaACdH8AE1qvAAD+IxZsA8ygNnI7GJXovjTHXTyC3VN7DEzFsAw4AAA="
+          "blurDataURL": "data:image/webp;base64,UklGRkIAAABXRUJQVlA4IDYAAADQAQCdASoKAAcABUB8JaACdH8AE1qvAAD+IxZsA8ygNnI7GJXovjTHXTyC3VN7DEzFsAw4AAA=",
+          "alt": "Jeunes médaillés sur une scène en plein air, chèque géant FUZED Trophy 2025 en main, derrière des lots PS5, LEGO et Nike"
         },
         {
           "type": "image",
           "src": "/projects/fuzed/92bf0917899d.webp",
           "layout": "half",
-          "blurDataURL": "data:image/webp;base64,UklGRkAAAABXRUJQVlA4IDQAAADQAQCdASoFAAoABUB8JZAAAxZgktucAAD+7EWCSYKv14jawWoE8H9cZONtPez+RY0AAAAA"
+          "blurDataURL": "data:image/webp;base64,UklGRkAAAABXRUJQVlA4IDQAAADQAQCdASoFAAoABUB8JZAAAxZgktucAAD+7EWCSYKv14jawWoE8H9cZONtPez+RY0AAAAA",
+          "alt": "Application FUZED sur un téléphone incliné, 90 minutes de temps de jeu, podium du tournoi et résultats des manches"
         },
         {
           "type": "image",
           "src": "/projects/fuzed/88741d637ebb.webp",
           "layout": "half",
-          "blurDataURL": "data:image/webp;base64,UklGRkIAAABXRUJQVlA4IDYAAADQAQCdASoFAAoABUB8JaAAAp2ZeJI7gAD+6U9WXAGgipSqSaLiMsTu+kHLG59nlkxUYHYAAAA="
+          "blurDataURL": "data:image/webp;base64,UklGRkIAAABXRUJQVlA4IDYAAADQAQCdASoFAAoABUB8JaAAAp2ZeJI7gAD+6U9WXAGgipSqSaLiMsTu+kHLG59nlkxUYHYAAAA=",
+          "alt": "FUZED Trophy 2025 : notification de manche, étiquettes Fotboll, LEGO Battle et Gaming, QR code et bouton d'inscription"
         },
         {
           "type": "image",
           "src": "/projects/fuzed/1c91d6c79dc8.webp",
           "layout": "half",
-          "blurDataURL": "data:image/webp;base64,UklGRkYAAABXRUJQVlA4IDoAAADQAQCdASoKAAcABUB8JYwCdADzXjqOAAD+wHVlm3l8/dgDsb/gfnLWz/vQJuQkJ2EtowPJZE8UAAAA"
+          "blurDataURL": "data:image/webp;base64,UklGRkYAAABXRUJQVlA4IDoAAADQAQCdASoKAAcABUB8JYwCdADzXjqOAAD+wHVlm3l8/dgDsb/gfnLWz/vQJuQkJ2EtowPJZE8UAAAA",
+          "alt": "Entrée d'un bâtiment à la tombée de la nuit, façade sombre ornée de formes en néon colorées, dalles de couleur au sol"
         },
         {
           "type": "image",
           "src": "/projects/fuzed/e5a9771a28df.webp",
           "layout": "half",
-          "blurDataURL": "data:image/webp;base64,UklGRkoAAABXRUJQVlA4ID4AAACwAQCdASoKAAcABUB8JagCdADZSCUoAP7clxaEVzqB/of3uGCnzbpwvUa90L8Pfk0j1MehyltfisUL8GmAAA=="
+          "blurDataURL": "data:image/webp;base64,UklGRkoAAABXRUJQVlA4ID4AAACwAQCdASoKAAcABUB8JagCdADZSCUoAP7clxaEVzqB/of3uGCnzbpwvUa90L8Pfk0j1MehyltfisUL8GmAAA==",
+          "alt": "Intérieur sur deux niveaux baigné de néons rouges et verts, postes de jeu derrière des vitres, grand écran au premier plan"
         }
       ],
       "role": "Directeur Développement Créatif",
@@ -381,7 +399,8 @@
       "client": "FUZED",
       "credit": "Images avec l'aimable autorisation de FUZED",
       "clientUrl": "https://www.fuzed.com/en/fuzed-app",
-      "heroBlur": "data:image/webp;base64,UklGRqIAAABXRUJQVlA4WAoAAAAQAAAACQAABQAAQUxQSDgAAAABYBvZVqr+GwO+u7tc0he9GC0iIuIyBkww0LL99qVPvz2/YQwTjNEi+/OtH+Jq6+v/yi8Yw2QMAFZQOCBEAAAA8AEAnQEqCgAGAAVAfCWwAuwA9JbK/kIAAP6Fyq4EbgDhMhu6qZktVcNwMgrqiiHcYTPW63aFXmbPyZzxEhE2f0IAAAA="
+      "heroBlur": "data:image/webp;base64,UklGRqIAAABXRUJQVlA4WAoAAAAQAAAACQAABQAAQUxQSDgAAAABYBvZVqr+GwO+u7tc0he9GC0iIuIyBkww0LL99qVPvz2/YQwTjNEi+/OtH+Jq6+v/yi8Yw2QMAFZQOCBEAAAA8AEAnQEqCgAGAAVAfCWwAuwA9JbK/kIAAP6Fyq4EbgDhMhu6qZktVcNwMgrqiiHcYTPW63aFXmbPyZzxEhE2f0IAAAA=",
+      "heroAlt": "Mosaïque de tuiles de l'application FUZED : logo FZD, récompenses (PS5, PC gamer, baskets), barre de niveau, bouton Book now"
     },
     {
       "slug": "arrival",
@@ -398,40 +417,46 @@
           "mp4": "/projects/arrival/cd1236bcd6da.mp4",
           "webm": "/projects/arrival/cd1236bcd6da.webm",
           "layout": "full",
-          "poster": "/projects/arrival/cd1236bcd6da-poster.webp"
+          "poster": "/projects/arrival/cd1236bcd6da-poster.webp",
+          "alt": "Film 3D des véhicules ARRIVAL : gros plans sur un fourgon et une voiture, robots assemblant châssis et bus, puis le logo"
         },
         {
           "type": "video",
           "mp4": "/projects/arrival/99b476175347.mp4",
           "webm": "/projects/arrival/99b476175347.webm",
           "layout": "half",
-          "poster": "/projects/arrival/99b476175347-poster.webp"
+          "poster": "/projects/arrival/99b476175347-poster.webp",
+          "alt": "Banc de simulation de conduite : une main sur le volant, près d'une tablette affichant un prototype de tableau de bord"
         },
         {
           "type": "video",
           "mp4": "/projects/arrival/ae45ac1525dc.mp4",
           "webm": "/projects/arrival/ae45ac1525dc.webm",
           "layout": "half",
-          "poster": "/projects/arrival/ae45ac1525dc-poster.webp"
+          "poster": "/projects/arrival/ae45ac1525dc-poster.webp",
+          "alt": "Visite en VR, à la première personne, de l'intérieur d'un bus : sièges, poignées, main virtuelle, écrans des prochains arrêts"
         },
         {
           "type": "image",
           "src": "/projects/arrival/113a438f6a02.webp",
           "layout": "half",
           "position": "right",
-          "blurDataURL": "data:image/webp;base64,UklGRjYAAABXRUJQVlA4ICoAAACwAQCdASoKAAUABUB8JZwAAuUv/xgAAP6mua87S7tK9Dg+znYudqqBQAA="
+          "blurDataURL": "data:image/webp;base64,UklGRjYAAABXRUJQVlA4ICoAAACwAQCdASoKAAUABUB8JZwAAuUv/xgAAP6mua87S7tK9Dg+znYudqqBQAA=",
+          "alt": "Bus électrique ARRIVAL dans une rue, bandeau lumineux « Welcome to Generation 2 electric vehicles », destination Marylebone"
         },
         {
           "type": "image",
           "src": "/projects/arrival/56843e4cc0c4.webp",
           "layout": "half",
-          "blurDataURL": "data:image/webp;base64,UklGRjQAAABXRUJQVlA4ICgAAADQAQCdASoKAAYABUB8JZQCw7EfUORKQAD+3LEQ7CFa95tLdhFuBuAA"
+          "blurDataURL": "data:image/webp;base64,UklGRjQAAABXRUJQVlA4ICgAAADQAQCdASoKAAYABUB8JZQCw7EfUORKQAD+3LEQ7CFa95tLdhFuBuAA",
+          "alt": "Fourgon électrique ARRIVAL gris roulant sur une route peu éclairée, le long d'un mur en béton"
         }
       ],
       "role": "Responsable technique, Département UX",
       "client": "ARRIVAL",
       "credit": "Images avec l'aimable autorisation d'ARRIVAL",
-      "heroBlur": "data:image/webp;base64,UklGRiwAAABXRUJQVlA4ICAAAAAwAQCdASoKAAUABUB8JZwAA3AA/u9fNH58N3reyJIAAA=="
+      "heroBlur": "data:image/webp;base64,UklGRiwAAABXRUJQVlA4ICAAAAAwAQCdASoKAAUABUB8JZwAA3AA/u9fNH58N3reyJIAAA==",
+      "heroAlt": "Vue de profil d'un bus électrique ARRIVAL dans un studio sombre, bandeau de toit à motifs géométriques jaunes et blancs"
     }
   ],
   "easterEgg": {

@@ -10,6 +10,8 @@ export interface GalleryItem {
   webm?: string;
   poster?: string;
   layout: "full" | "half";
+  /** Text alternative; the localised "{title}, detail {n}" template stands in when absent */
+  alt?: string;
   position?: "left" | "center" | "right";
 }
 
@@ -23,6 +25,8 @@ export interface Project {
   bgClass: string;
   heroImage?: string;
   heroBlur?: string;
+  /** Text alternative for the hero image or video; the title stands in when absent */
+  heroAlt?: string;
   heroVideo?: { mp4: string; webm: string; poster?: string };
   cardVideo?: { mp4: string; webm: string; poster?: string };
   gallery?: GalleryItem[];

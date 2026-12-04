@@ -80,7 +80,7 @@ export function ProjectContent({
             <div className="relative aspect-video w-full">
               <Image
                 src={project.heroImage}
-                alt={project.title}
+                alt={project.heroAlt ?? project.title}
                 fill
                 preload
                 sizes="100vw"
@@ -264,11 +264,12 @@ function Gallery({ items, title, altTemplate }: { items: GalleryItem[]; title: s
 
   for (const item of items) {
     if (item.layout === "full") {
+      detailNum++;
       rows.push(
         <GalleryMedia
           key={`full-${fullIdx}`}
           item={item}
-          alt={altFor(++detailNum)}
+          alt={item.alt ?? altFor(detailNum)}
           square={false}
           sizes="100vw"
         />
@@ -282,13 +283,14 @@ function Gallery({ items, title, altTemplate }: { items: GalleryItem[]; title: s
             <GalleryMedia
               key={j}
               item={pairItem}
-              alt={altFor(++detailNum)}
+              alt={pairItem.alt ?? altFor(detailNum + j + 1)}
               square
               sizes="(min-width: 768px) 50vw, 100vw"
             />
           ))}
         </div>
       );
+      detailNum += pair.length;
       halfIdx++;
     }
   }
