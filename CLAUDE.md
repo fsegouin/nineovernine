@@ -26,7 +26,7 @@ Portfolio/agency website for a human-led digital agency. Built with Next.js 16, 
 app/
   globals.css         # Design tokens, Tailwind config, global rules
   global-not-found.tsx # Styled 404 for every unmatched URL (experimental.globalNotFound)
-  robots.ts           # Disallows all crawlers (pre-launch)
+  robots.ts           # Allows all crawlers
   9/                  # /9 easter egg page with its own root layout (excluded from the locale redirect)
   api/contact/route.ts # Contact form endpoint (sends mail through Resend)
   [locale]/
@@ -137,7 +137,7 @@ Three-layer system to prevent FOUC:
 - **Custom cursor**: white dot with `mix-blend-difference`, drawn at its 60px hover size and scaled to 0.2 (12px) at rest so the hover state stays sharp; grows to full size over `a`/`button`/`[data-cursor]`, only on `pointer: fine` devices outside forced-colors mode. The native cursor stays until the first mouse move, and text fields keep the native I-beam with the dot hidden
 - **Grain**: `GrainOverlay` draws a noise tile on a canvas in the foreground colour and sets it as `--grain-url`; `globals.css` applies it as a background image on `body` and `.bg-grain`. It regenerates when the theme changes
 - **Project transitions**: Shared-element animation: card expands to full-width hero position, page navigates mid-animation. Chainable between project pages via "next project" section
-- **`robots.ts`**: Currently disallows all crawlers (site is pre-launch)
+- **`robots.ts`**: Allows all crawlers on every path
 - **i18n**: `en` and `fr` under `app/[locale]/`. `proxy.ts` redirects unprefixed paths using the `NEXT_LOCALE` cookie, then `Accept-Language`. `/9` and `/api` are excluded from the redirect
 - **Contact form**: `ContactForm` posts JSON to `app/api/contact/route.ts`, which sends mail through Resend and needs `RESEND_API_KEY`. Each payload carries a `submissionId` the route passes to Resend as an idempotency key, so a retry after a timed-out send never mails twice. Rejections are logged by reason only, never with the visitor's input
 - **Rate limiting**: the Vercel Firewall custom rule "Rate limit contact form" allows 10 `POST /api/contact` per hour per IP and returns 429 after that (managed with `vercel firewall rules`, not in the repo). The route's in-memory limiter is a per-instance backstop
