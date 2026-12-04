@@ -77,7 +77,7 @@ export function ProjectContent({
                 src={project.heroImage}
                 alt={project.title}
                 fill
-                priority
+                preload
                 sizes="100vw"
                 className="object-cover"
                 {...(project.heroBlur ? { placeholder: "blur" as const, blurDataURL: project.heroBlur } : {})}
